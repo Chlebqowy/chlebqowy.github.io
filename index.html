@@ -113,7 +113,7 @@
         var(--banner-a) 100%);
       background-size: 200% 100%;
       animation: przesuw 9s linear infinite;
-      border-bottom: 4px solid var(--banner-ramka); border-radius: 0 0 14px 14px;
+      border-bottom: 1px solid var(--banner-ramka); border-radius: 0 0 14px 14px;
       box-shadow: 0 8px 24px var(--pudelko-cien-b);
     }
     @keyframes przesuw { to { background-position: -200% 0; } }
@@ -154,13 +154,13 @@
       color: var(--tekst); text-shadow: 1px 1px 3px var(--tekst-cien);
       background: linear-gradient(var(--notatka-a), var(--notatka-b));
       padding: var(--s5) var(--s6); border-radius: var(--radius-notatka);
-      border: 1px solid var(--ramka); border-bottom: 4px solid var(--ramka-dol);
+      border: 1px solid var(--ramka);
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       box-shadow: inset 12px 12px 10px 0 var(--notatka-cien-a), 8px 8px 12px 2px var(--notatka-cien-b);
     }
     .notatka p { margin: 0; color: var(--tekst-slaby); }
     .tytul { grid-column: 1 / -1; }
-    .uwaga { display: inline-block; margin-top: var(--s3) !important; padding: 2px 12px; border-radius: 10px; border: 1px solid var(--ramka); border-bottom: 3px solid var(--ramka-dol); background: var(--ikona-tlo); text-shadow: none; }
+    .notatka p.uwaga { margin-top: var(--s4); color: var(--tekst-slaby); cursor: default; }
     .tytul h1 { font-size: var(--fs-tytul); line-height: 1.1; margin-bottom: var(--s3); letter-spacing: -0.01em; }
     .naglowek { grid-column: 1 / -1; justify-self: start; padding: var(--s3) var(--s5); font-size: var(--fs-duzy); }
 
@@ -180,11 +180,16 @@
     a.nazwa:focus-visible { outline: none; }
     .karta:has(a.nazwa:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
     .zestawy { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
-    .zestawy a, .kopiuj {
-      position: relative; z-index: 1; font: inherit; padding: 2px 12px; border-radius: 999px; border: 1px solid currentColor; border-bottom-width: 3px;
-      background: transparent; color: var(--link); cursor: pointer; text-decoration: none; text-shadow: none;
+    /* small cards: the note, the dotfile sets and Copy (the cards' gradient, border and shadows, scaled down) */
+    .zestawy a, .kopiuj, .uwaga {
+      position: relative; z-index: 1; display: inline-block; font: inherit; padding: 4px 14px; border-radius: 12px;
+      border: 1px solid var(--ramka); background: linear-gradient(var(--notatka-a), var(--notatka-b));
+      box-shadow: inset 4px 4px 4px 0 var(--notatka-cien-a), 3px 3px 6px 0 var(--notatka-cien-b);
+      color: var(--link); cursor: pointer; text-decoration: none; text-shadow: none;
+      transition: transform 160ms ease, box-shadow 160ms ease;
     }
-    .zestawy a:hover, .kopiuj:hover { background: var(--ikona-tlo); }
+    .zestawy a:hover, .kopiuj:hover { transform: translateY(-1px); box-shadow: inset 4px 4px 4px 0 var(--notatka-cien-a), 4px 5px 9px 0 var(--notatka-cien-b); }
+    .zestawy a:active, .kopiuj:active { transform: translateY(1px); box-shadow: inset 4px 4px 4px 0 var(--notatka-cien-a), 1px 1px 3px 0 var(--notatka-cien-b); }
 
     @media (max-width: 760px) {
       :root { --fs-tytul: 44px; --banner-h: 60px; }
@@ -199,7 +204,7 @@
       .naglowek { padding: var(--s2) var(--s4); }
       .karta img, .znak { width: 55px; height: 55px; border-radius: 14px; }
     }
-    @media (prefers-reduced-motion: reduce) { .banner, .pudelko { animation: none; } .karta { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .banner, .pudelko { animation: none; } .karta, .zestawy a, .kopiuj { transition: none; } }
   </style>
 </head>
 <body>
