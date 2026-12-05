@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chlebqowy</title>
   <meta name="description" content="Projects by Chlebqowy.">
-  <meta name="theme-color" content="#e3ece6">
+  <meta name="theme-color" content="#8dffb8">
   <link rel="preload" href="fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // Light is the main theme; dark only when chosen (saved, set before paint).
@@ -21,26 +21,33 @@
       src: url(fonts/DepartureMono-Regular.woff2) format("woff2");
     }
     @property --obrot { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    /* Colours from the PC rice (dotfiles rice_standards.md): accents #75ff98 / #7fffb2 / #b2ffc5,
+       dark accent #3f8f62, tab #227744, shadow #113322, background #222222, text #fbfefc; and its
+       Waybar look: a thin #7fffb2 border with a 4 px bottom edge and a soft mint inner glow. */
     :root {
-      --tlo: #e3ece6;
-      --okrag-a: #8fe3c2;
-      --okrag-b: #3fb6a0;
-      --tekst: #14201d;
-      --tekst-slaby: #3c524c;
-      --tekst-cien: rgba(47, 51, 66, 0.18);
-      --notatka-a: #f3f7f5;
-      --notatka-b: #dcece7;
-      --banner-a: #a9e8cf;
-      --banner-b: #d3efc0;
-      --ikona: #133b33;
-      --ikona-tlo: rgba(255, 255, 255, 0.35);
-      --pudelko-cien-a: rgba(220, 215, 230, 0.55);
-      --pudelko-cien-b: rgba(31, 92, 78, 0.22);
-      --notatka-cien-a: #c9d1f1;
-      --notatka-cien-b: rgba(15, 15, 24, 0.22);
-      --link: #0d6b57;
-      --znak-tlo: #17201e;
-      --znak: #8fe3c2;
+      --tlo: #e9faef;
+      --tlo-obraz: radial-gradient(120% 70% at 50% 0%, #d4fbe2, transparent 70%);
+      --okrag-a: #7fffb2;
+      --okrag-b: #2fc27a;
+      --tekst: #0f2418;
+      --tekst-slaby: #35503f;
+      --tekst-cien: rgba(17, 51, 34, 0.16);
+      --notatka-a: #fbfefc;
+      --notatka-b: #e2f9ea;
+      --ramka: rgba(63, 143, 98, 0.35);
+      --ramka-dol: #3f8f62;
+      --banner-a: #8dffb8;
+      --banner-b: #d0fca6;
+      --banner-ramka: #3f8f62;
+      --ikona: #0f3320;
+      --ikona-tlo: rgba(255, 255, 255, 0.4);
+      --pudelko-cien-a: rgba(225, 222, 245, 0.5);
+      --pudelko-cien-b: rgba(17, 51, 34, 0.28);
+      --notatka-cien-a: #d2d6f4;
+      --notatka-cien-b: rgba(17, 51, 34, 0.2);
+      --link: #12804a;
+      --znak-tlo: #173322;
+      --znak: #7fffb2;
       --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
       --radius-notatka: 28px;
       --radius-pudelko: 40px;
@@ -52,29 +59,36 @@
       --banner-h: 64px;
       color-scheme: light;
     }
+    /* Dark: the rice itself. #222 under a dark green glow (Waybar's radial), deep green blocks,
+       glass cards with the mint border, #fbfefc text. */
     :root[data-tryb="ciemny"] {
-      --tlo: #1b211f;
-      --okrag-a: #23594c;
-      --okrag-b: #123b3a;
-      --tekst: #c3d2cc;
-      --tekst-slaby: #8fa39c;
-      --tekst-cien: rgba(0, 0, 0, 0.35);
-      --notatka-a: #262c2b;
-      --notatka-b: #181d1e;
-      --banner-a: #1f4a40;
-      --banner-b: #3a5532;
-      --ikona: #e3f3ec;
-      --ikona-tlo: rgba(255, 255, 255, 0.1);
-      --pudelko-cien-a: rgba(168, 159, 173, 0.3);
-      --pudelko-cien-b: rgba(0, 0, 0, 0.4);
-      --notatka-cien-a: #443f4777;
-      --notatka-cien-b: rgba(5, 8, 10, 0.45);
-      --link: #8fe3c2;
-      --znak-tlo: #0f1413;
+      --tlo: #1c1e1d;
+      --tlo-obraz: radial-gradient(120% 70% at 50% 0%, rgba(30, 80, 48, 0.55), transparent 70%);
+      --okrag-a: #227744;
+      --okrag-b: #0f2a1c;
+      --tekst: #fbfefc;
+      --tekst-slaby: #aaaca8;
+      --tekst-cien: rgba(0, 0, 0, 0.5);
+      --notatka-a: rgba(40, 42, 41, 0.92);
+      --notatka-b: rgba(26, 28, 27, 0.92);
+      --ramka: rgba(127, 255, 178, 0.55);
+      --ramka-dol: #7fffb2;
+      --banner-a: #13291b;
+      --banner-b: #24472f;
+      --banner-ramka: #7fffb2;
+      --ikona: #fbfefc;
+      --ikona-tlo: rgba(127, 255, 178, 0.12);
+      --pudelko-cien-a: rgba(200, 255, 220, 0.16);
+      --pudelko-cien-b: rgba(0, 0, 0, 0.55);
+      --notatka-cien-a: rgba(200, 255, 220, 0.07);
+      --notatka-cien-b: rgba(0, 0, 0, 0.5);
+      --link: #7fffb2;
+      --znak-tlo: #113322;
+      --znak: #7fffb2;
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
-    html { background: var(--tlo); }
+    html { background: var(--tlo-obraz) no-repeat, var(--tlo); min-height: 100%; }
     body {
       margin: 0; min-height: 100vh; color: var(--tekst); font: 400 var(--fs-body)/1.6 var(--font); font-synthesis: none;
       padding: calc(var(--banner-h) + var(--s7)) var(--s5) var(--s8);
@@ -99,7 +113,8 @@
         var(--banner-a) 100%);
       background-size: 200% 100%;
       animation: przesuw 9s linear infinite;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 24px var(--pudelko-cien-b);
+      border-bottom: 4px solid var(--banner-ramka); border-radius: 0 0 14px 14px;
+      box-shadow: 0 8px 24px var(--pudelko-cien-b);
     }
     @keyframes przesuw { to { background-position: -200% 0; } }
     .banner .imie { margin-right: auto; font-size: var(--fs-duzy); color: var(--ikona); text-decoration: none; }
@@ -139,10 +154,13 @@
       color: var(--tekst); text-shadow: 1px 1px 3px var(--tekst-cien);
       background: linear-gradient(var(--notatka-a), var(--notatka-b));
       padding: var(--s5) var(--s6); border-radius: var(--radius-notatka);
+      border: 1px solid var(--ramka); border-bottom: 4px solid var(--ramka-dol);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
       box-shadow: inset 12px 12px 10px 0 var(--notatka-cien-a), 8px 8px 12px 2px var(--notatka-cien-b);
     }
     .notatka p { margin: 0; color: var(--tekst-slaby); }
     .tytul { grid-column: 1 / -1; }
+    .uwaga { display: inline-block; margin-top: var(--s3) !important; padding: 2px 12px; border-radius: 10px; border: 1px solid var(--ramka); border-bottom: 3px solid var(--ramka-dol); background: var(--ikona-tlo); text-shadow: none; }
     .tytul h1 { font-size: var(--fs-tytul); line-height: 1.1; margin-bottom: var(--s3); letter-spacing: -0.01em; }
     .naglowek { grid-column: 1 / -1; justify-self: start; padding: var(--s3) var(--s5); font-size: var(--fs-duzy); }
 
@@ -152,6 +170,9 @@
     .karta { transition: transform 160ms ease; }
     .karta img, .znak { width: 66px; height: 66px; border-radius: 16px; flex: none; box-shadow: 4px 4px 10px var(--notatka-cien-b); }
     .znak { display: grid; place-items: center; background: var(--znak-tlo); color: var(--znak); font-size: var(--fs-duzy); text-shadow: none; }
+    :root[data-tryb="ciemny"] .karta img, :root[data-tryb="ciemny"] .znak { box-shadow: 0 0 0 1px var(--ramka), 4px 4px 12px var(--notatka-cien-b); }
+    :root[data-tryb="ciemny"] .pudelko { box-shadow: inset 0 0 0 1px rgba(127, 255, 178, 0.18), inset 18px 18px 70px 10px var(--pudelko-cien-a), 0 24px 48px -14px var(--pudelko-cien-b), 0 0 40px -10px rgba(127, 255, 178, 0.12); }
+    :root[data-tryb="ciemny"] .tytul h1 { color: var(--ramka-dol); text-shadow: 0 0 18px rgba(127, 255, 178, 0.35); }
     .karta .tresc { min-width: 0; display: grid; gap: var(--s1); }
     a.nazwa, .nazwa-tekst { font-size: var(--fs-duzy); color: var(--link); text-decoration: none; line-height: 1.3; }
     a.nazwa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -160,7 +181,7 @@
     .karta:has(a.nazwa:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
     .zestawy { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
     .zestawy a, .kopiuj {
-      position: relative; z-index: 1; font: inherit; padding: 2px 12px; border-radius: 999px; border: 1px solid currentColor;
+      position: relative; z-index: 1; font: inherit; padding: 2px 12px; border-radius: 999px; border: 1px solid currentColor; border-bottom-width: 3px;
       background: transparent; color: var(--link); cursor: pointer; text-decoration: none; text-shadow: none;
     }
     .zestawy a:hover, .kopiuj:hover { background: var(--ikona-tlo); }
@@ -207,6 +228,7 @@
       <div class="notatka tytul">
         <h1>Chlebqowy</h1>
         <p>Things I make: apps, games, music tools, dotfiles and small experiments.</p>
+        <p class="uwaga">Note: I mostly use AI for coding nowadays.</p>
       </div>
     </section>
 
