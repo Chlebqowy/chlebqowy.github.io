@@ -5,150 +5,180 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chlebqowy</title>
   <meta name="description" content="Projects by Chlebqowy.">
-  <meta name="theme-color" content="#d3cbaf" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#282720" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e3ece6">
+  <link rel="preload" href="fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    // Dark mode: the saved choice, else the system's (set before paint, no flash).
-    (function () {
-      var t = null; try { t = localStorage.getItem("tryb"); } catch (e) {}
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "ciemny" : "jasny";
-      document.documentElement.dataset.tryb = t;
-    })();
+    // Light is the main theme; dark only when chosen (saved, set before paint).
+    try { if (localStorage.getItem("tryb") === "ciemny") document.documentElement.dataset.tryb = "ciemny"; } catch (e) {}
   </script>
   <style>
-    /* Based on notchem (the notes site): warm paper, a slowly turning amber -> red box with inset
-       shadows, soft note cards on a staggered grid, and a red <-> yellow banner. The banner's sweep
-       is one seamless strip moved by background-position, so it needs no JavaScript. */
+    /* Based on notchem (the notes site): paper background, blocks filled with a slowly turning
+       gradient and inset shadows, soft note cards inside them, and a banner whose colours sweep
+       sideways. Here in mint. The banner is one seamless strip with cosine-eased stops, moved by
+       background-position, so it needs no JavaScript. */
+    @font-face {
+      font-family: "Departure Mono"; font-weight: 400; font-style: normal; font-display: swap;
+      src: url(fonts/DepartureMono-Regular.woff2) format("woff2");
+    }
     @property --obrot { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
     :root {
-      --tlo: #d3cbaf;
-      --okrag-a: #e5a504;
-      --okrag-b: #f22815;
-      --tekst: #141424;
-      --tekst-cien: rgba(47, 51, 66, 0.28);
-      --notatka-a: #e8eded;
-      --notatka-b: #cae0e0;
-      --banner-a: #fc0505;
-      --banner-b: #fce705;
-      --ikona: #ffffff;
-      --ikona-cien: #3338;
-      --pudelko-cien-a: rgba(220, 215, 230, 0.5);
-      --pudelko-cien-b: rgba(77, 70, 56, 0.6);
+      --tlo: #e3ece6;
+      --okrag-a: #8fe3c2;
+      --okrag-b: #3fb6a0;
+      --tekst: #14201d;
+      --tekst-slaby: #3c524c;
+      --tekst-cien: rgba(47, 51, 66, 0.18);
+      --notatka-a: #f3f7f5;
+      --notatka-b: #dcece7;
+      --banner-a: #a9e8cf;
+      --banner-b: #d3efc0;
+      --ikona: #133b33;
+      --ikona-tlo: rgba(255, 255, 255, 0.35);
+      --pudelko-cien-a: rgba(220, 215, 230, 0.55);
+      --pudelko-cien-b: rgba(31, 92, 78, 0.22);
       --notatka-cien-a: #c9d1f1;
-      --notatka-cien-b: rgba(15, 15, 24, 0.25);
-      --link: #a3260f;
-      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-      --radius-notatka: 32px;
+      --notatka-cien-b: rgba(15, 15, 24, 0.22);
+      --link: #0d6b57;
+      --znak-tlo: #17201e;
+      --znak: #8fe3c2;
+      --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+      --radius-notatka: 28px;
       --radius-pudelko: 40px;
-      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      /* Departure Mono is drawn on an 11 px grid: sizes are multiples of 5.5 px. */
+      --fs-body: 16.5px;
+      --fs-duzy: 22px;
+      --fs-tytul: 55px;
+      --font: "Departure Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
       --banner-h: 64px;
       color-scheme: light;
     }
     :root[data-tryb="ciemny"] {
-      --tlo: #282720;
-      --okrag-a: #724e11;
-      --okrag-b: #721a11;
-      --tekst: #aaaebe;
-      --tekst-cien: rgba(182, 196, 198, 0.18);
-      --notatka-a: #28292d;
-      --notatka-b: #181921;
-      --banner-a: #660b08;
-      --banner-b: #a88508;
-      --ikona: #f3ead8;
-      --ikona-cien: #000a;
-      --pudelko-cien-a: #a89fad6f;
-      --pudelko-cien-b: #0000005f;
+      --tlo: #1b211f;
+      --okrag-a: #23594c;
+      --okrag-b: #123b3a;
+      --tekst: #c3d2cc;
+      --tekst-slaby: #8fa39c;
+      --tekst-cien: rgba(0, 0, 0, 0.35);
+      --notatka-a: #262c2b;
+      --notatka-b: #181d1e;
+      --banner-a: #1f4a40;
+      --banner-b: #3a5532;
+      --ikona: #e3f3ec;
+      --ikona-tlo: rgba(255, 255, 255, 0.1);
+      --pudelko-cien-a: rgba(168, 159, 173, 0.3);
+      --pudelko-cien-b: rgba(0, 0, 0, 0.4);
       --notatka-cien-a: #443f4777;
-      --notatka-cien-b: rgba(15, 15, 24, 0.4);
-      --link: #f0a35e;
+      --notatka-cien-b: rgba(5, 8, 10, 0.45);
+      --link: #8fe3c2;
+      --znak-tlo: #0f1413;
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
     html { background: var(--tlo); }
-    body { margin: 0; min-height: 100vh; color: var(--tekst); font: 400 20px/1.5 var(--font-serif); padding-top: calc(var(--banner-h) + var(--s7)); padding-bottom: var(--s7); }
-    a { color: var(--link); text-underline-offset: 3px; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--banner-b); outline-offset: 3px; border-radius: 8px; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--tekst); font: 400 var(--fs-body)/1.6 var(--font); font-synthesis: none;
+      padding: calc(var(--banner-h) + var(--s7)) var(--s5) var(--s8);
+    }
+    a { color: var(--link); text-underline-offset: 4px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 8px; }
+    h1, h2, h3 { font-weight: 400; margin: 0; }
 
     /* ---- banner ---- */
     .banner {
       position: fixed; inset: 0 0 auto 0; height: var(--banner-h); z-index: 2;
       display: flex; align-items: center; gap: var(--s1); padding: 0 var(--s5);
-      background: linear-gradient(90deg, var(--banner-a), var(--banner-b) 25%, var(--banner-a) 50%, var(--banner-b) 75%, var(--banner-a));
+      background: linear-gradient(90deg in oklab,
+        var(--banner-a) 0%, color-mix(in oklab, var(--banner-b) 15%, var(--banner-a)) 6.25%,
+        color-mix(in oklab, var(--banner-b) 50%, var(--banner-a)) 12.5%, color-mix(in oklab, var(--banner-b) 85%, var(--banner-a)) 18.75%,
+        var(--banner-b) 25%, color-mix(in oklab, var(--banner-b) 85%, var(--banner-a)) 31.25%,
+        color-mix(in oklab, var(--banner-b) 50%, var(--banner-a)) 37.5%, color-mix(in oklab, var(--banner-b) 15%, var(--banner-a)) 43.75%,
+        var(--banner-a) 50%, color-mix(in oklab, var(--banner-b) 15%, var(--banner-a)) 56.25%,
+        color-mix(in oklab, var(--banner-b) 50%, var(--banner-a)) 62.5%, color-mix(in oklab, var(--banner-b) 85%, var(--banner-a)) 68.75%,
+        var(--banner-b) 75%, color-mix(in oklab, var(--banner-b) 85%, var(--banner-a)) 81.25%,
+        color-mix(in oklab, var(--banner-b) 50%, var(--banner-a)) 87.5%, color-mix(in oklab, var(--banner-b) 15%, var(--banner-a)) 93.75%,
+        var(--banner-a) 100%);
       background-size: 200% 100%;
       animation: przesuw 9s linear infinite;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 24px var(--pudelko-cien-b);
     }
     @keyframes przesuw { to { background-position: -200% 0; } }
-    .banner .imie { margin-right: auto; font: 700 26px/1 var(--font-serif); color: var(--ikona); text-shadow: 2px 2px 6px var(--ikona-cien); text-decoration: none; letter-spacing: 0.01em; }
-    .banner .przerwa { width: 1px; height: 28px; margin: 0 var(--s2); background: var(--ikona); opacity: 0.5; }
-    .ikona, .banner .tekst {
-      display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 44px; min-width: 44px; border: 0; border-radius: 12px; padding: 0 var(--s2);
-      background: transparent; color: var(--ikona); cursor: pointer; text-decoration: none; font: 700 19px/1 var(--font-serif);
-      filter: drop-shadow(2px 2px 3px var(--ikona-cien));
+    .banner .imie { margin-right: auto; font-size: var(--fs-duzy); color: var(--ikona); text-decoration: none; }
+    .banner .przerwa { width: 1px; height: 28px; margin: 0 var(--s2); background: var(--ikona); opacity: 0.3; }
+    .ikona {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: 44px; min-width: 44px;
+      border: 0; border-radius: 12px; padding: 0 var(--s2); background: transparent; color: var(--ikona); cursor: pointer;
+      text-decoration: none; font: inherit;
       transition: transform 160ms ease, background 160ms ease;
     }
-    .ikona:hover, .banner .tekst:hover { background: rgba(255, 255, 255, 0.18); }
-    .ikona:active, .banner .tekst:active { transform: scale(0.94); }
-    .ikona svg { width: 26px; height: 26px; }
-    .banner .tekst img { width: 26px; height: 26px; border-radius: 7px; }
+    .ikona:hover { background: var(--ikona-tlo); }
+    .ikona:active { transform: scale(0.94); }
+    .ikona > svg { width: 24px; height: 24px; }
+    .ikona .znak { width: 26px; height: 26px; border-radius: 7px; font-size: 11px; }
+    .ikona img { width: 26px; height: 26px; border-radius: 7px; }
     .ikona .ksiezyc { display: none; }
     :root[data-tryb="ciemny"] .ikona .slonce { display: none; }
     :root[data-tryb="ciemny"] .ikona .ksiezyc { display: block; }
 
-    /* ---- the box ---- */
+    /* ---- blocks: each a turning gradient with notchem's inset shadow ---- */
+    .strona { width: min(1100px, 100%); margin: 0 auto; display: grid; gap: var(--s7); }
     .pudelko {
-      width: min(1100px, calc(100vw - 2 * var(--s5))); margin: 0 auto; padding: var(--s7) var(--s6);
-      border-radius: var(--radius-pudelko);
+      padding: var(--s6); border-radius: var(--radius-pudelko);
       background: conic-gradient(from var(--obrot) at 0% 0%, var(--okrag-a) 0deg, var(--okrag-b) 180deg, var(--okrag-a) 359.99deg);
-      box-shadow: inset 20px 20px 80px 28px var(--pudelko-cien-a), 16px 16px 40px 12px var(--pudelko-cien-b);
+      box-shadow: inset 18px 18px 70px 20px var(--pudelko-cien-a), 0 22px 44px -16px var(--pudelko-cien-b), 0 2px 6px var(--pudelko-cien-b);
       animation: obrot 30s linear infinite;
-      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--s6) var(--s5);
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5);
     }
     @keyframes obrot { to { --obrot: 360deg; } }
+    /* notchem's stagger, and each block's turn starts elsewhere */
+    .glowny { width: 72%; animation-delay: -4s; }
+    .projekty { width: 86%; justify-self: end; animation-delay: -14s; }
+    .socjale { width: 72%; animation-delay: -23s; }
 
     .notatka {
-      color: var(--tekst); text-shadow: 1.5px 1.5px 4px var(--tekst-cien);
+      position: relative; min-width: 0;
+      color: var(--tekst); text-shadow: 1px 1px 3px var(--tekst-cien);
       background: linear-gradient(var(--notatka-a), var(--notatka-b));
-      -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0.94;
-      padding: var(--s6); border-radius: var(--radius-notatka);
-      box-shadow: inset 14px 14px 10px 0 var(--notatka-cien-a), 10px 10px 12px 3px var(--notatka-cien-b);
-      min-width: 0;
+      padding: var(--s5) var(--s6); border-radius: var(--radius-notatka);
+      box-shadow: inset 12px 12px 10px 0 var(--notatka-cien-a), 8px 8px 12px 2px var(--notatka-cien-b);
     }
-    .notatka h1 { font: 700 clamp(40px, 7vw, 64px)/1.05 var(--font-serif); margin: 0 0 var(--s3); }
-    .notatka h2 { font: 700 26px/1.2 var(--font-serif); margin: 0 0 var(--s4); }
-    .notatka p { margin: 0 0 var(--s3); }
-    .notatka p:last-child { margin-bottom: 0; }
+    .notatka p { margin: 0; color: var(--tekst-slaby); }
+    .tytul { grid-column: 1 / -1; }
+    .tytul h1 { font-size: var(--fs-tytul); line-height: 1.1; margin-bottom: var(--s3); letter-spacing: -0.01em; }
+    .naglowek { grid-column: 1 / -1; justify-self: start; padding: var(--s3) var(--s5); font-size: var(--fs-duzy); }
 
-    /* notchem's staggered placement */
-    .n1 { grid-column: 1 / 7; }
-    .n2 { grid-column: 4 / 10; }
-    .n3 { grid-column: 1 / 6; }
-
-    .projekt { display: flex; gap: var(--s4); align-items: center; text-decoration: none; color: inherit; }
-    .projekt img { width: 72px; height: 72px; border-radius: 18px; flex: none; box-shadow: 4px 4px 10px var(--notatka-cien-b); }
-    .projekt b { font-size: 26px; display: block; color: var(--link); }
-    .projekt:hover b { text-decoration: underline; }
-
-    ul.linki { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-    ul.linki li { display: flex; align-items: center; gap: var(--s3); }
-    ul.linki li > span { min-width: 0; overflow-wrap: anywhere; }
-    ul.linki svg { width: 26px; height: 26px; flex: none; }
-    .kopiuj { font: inherit; font-size: 15px; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: var(--link); cursor: pointer; }
+    /* one card per project or social; the name's link covers the card */
+    .karta { display: flex; gap: var(--s4); align-items: flex-start; }
+    .karta:has(a.nazwa:hover) { transform: translateY(-2px); }
+    .karta { transition: transform 160ms ease; }
+    .karta img, .znak { width: 66px; height: 66px; border-radius: 16px; flex: none; box-shadow: 4px 4px 10px var(--notatka-cien-b); }
+    .znak { display: grid; place-items: center; background: var(--znak-tlo); color: var(--znak); font-size: var(--fs-duzy); text-shadow: none; }
+    .karta .tresc { min-width: 0; display: grid; gap: var(--s1); }
+    a.nazwa, .nazwa-tekst { font-size: var(--fs-duzy); color: var(--link); text-decoration: none; line-height: 1.3; }
+    a.nazwa::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    a.nazwa:hover { text-decoration: underline; }
+    a.nazwa:focus-visible { outline: none; }
+    .karta:has(a.nazwa:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+    .zestawy { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
+    .zestawy a, .kopiuj {
+      position: relative; z-index: 1; font: inherit; padding: 2px 12px; border-radius: 999px; border: 1px solid currentColor;
+      background: transparent; color: var(--link); cursor: pointer; text-decoration: none; text-shadow: none;
+    }
+    .zestawy a:hover, .kopiuj:hover { background: var(--ikona-tlo); }
 
     @media (max-width: 760px) {
-      body { font-size: 18px; padding-top: calc(var(--banner-h) + var(--s5)); }
-      .banner { padding: 0 var(--s2) 0 var(--s4); }
-      .banner .imie { font-size: 22px; }
-      .banner .tekst span { display: none; }
-      .banner .przerwa { margin: 0 var(--s1); }
-      .pudelko { padding: var(--s5) var(--s4); gap: var(--s5); border-radius: 28px; }
-      .n1, .n2, .n3 { grid-column: 1 / -1; }
-      .projekt { align-items: flex-start; }
-      .projekt img { width: 56px; height: 56px; border-radius: 14px; }
-      .etykieta { display: none; }
-      .notatka { padding: var(--s5); border-radius: 24px; }
+      :root { --fs-tytul: 44px; --banner-h: 60px; }
+      body { padding: calc(var(--banner-h) + var(--s5)) var(--s3) var(--s7); }
+      .banner { padding: 0 var(--s1) 0 var(--s4); }
+      .banner .ikona span { display: none; }
+      .banner .przerwa { margin: 0 2px; }
+      .strona { gap: var(--s5); }
+      .glowny, .projekty, .socjale { width: 100%; }
+      .pudelko { padding: var(--s4); gap: var(--s4); grid-template-columns: 1fr; border-radius: 28px; }
+      .notatka { padding: var(--s4) var(--s5); border-radius: 22px; }
+      .naglowek { padding: var(--s2) var(--s4); }
+      .karta img, .znak { width: 55px; height: 55px; border-radius: 14px; }
     }
-    @media (prefers-reduced-motion: reduce) { .banner, .pudelko { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .banner, .pudelko { animation: none; } .karta { transition: none; } }
   </style>
 </head>
 <body>
@@ -156,59 +186,77 @@
     <symbol id="gh" viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
     <symbol id="dc" viewBox="0 0 24 24"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.4 2.8a13.7 13.7 0 0 0-.63 1.29 18.4 18.4 0 0 0-5.53 0 12.6 12.6 0 0 0-.64-1.29 19.7 19.7 0 0 0-4.93 1.53C.53 9.05-.32 13.6.1 18.1a19.9 19.9 0 0 0 6.04 3.05c.49-.66.92-1.36 1.3-2.1a12.9 12.9 0 0 1-2.04-.98l.5-.39a14.2 14.2 0 0 0 12.2 0l.5.39c-.65.39-1.33.71-2.05.98.38.74.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.04-3.05c.5-5.18-.84-9.7-3.57-13.73ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.95-2.42 2.16-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.09 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></symbol>
   </svg>
+
   <header class="banner">
     <a class="imie" href="./">Chlebqowy</a>
     <nav aria-label="Projects" style="display: contents">
-      <a class="tekst" href="orbit/" title="Orbit"><img src="orbit/orbit-icon.svg" alt="" width="26" height="26"><span>Orbit</span></a>
+      <a class="ikona" href="orbit/" title="Orbit"><img src="orbit/orbit-icon.svg" alt="" width="26" height="26"><span>Orbit</span></a>
+      <a class="ikona" href="https://github.com/Chlebqowy/dotfiles" title="Dotfiles"><b class="znak" aria-hidden="true">~/.</b><span>Dotfiles</span></a>
     </nav>
     <span class="przerwa" aria-hidden="true"></span>
-    <a class="ikona" href="https://github.com/chlebqowy" aria-label="GitHub" title="GitHub: chlebqowy">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>
-    </a>
-    <button class="ikona" type="button" data-kopiuj="chlebqowy" aria-label="Discord: chlebqowy (copy the username)" title="Discord: @chlebqowy (click to copy)">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dc"/></svg>
-    </button>
-    <button class="ikona" type="button" id="tryb" aria-label="Switch dark mode" title="Dark / light">
+    <a class="ikona" href="https://github.com/chlebqowy" aria-label="GitHub" title="GitHub: chlebqowy"><svg fill="currentColor" aria-hidden="true"><use href="#gh"/></svg></a>
+    <button class="ikona" type="button" data-kopiuj="chlebqowy" aria-label="Discord: chlebqowy (copy the username)" title="Discord: @chlebqowy (click to copy)"><svg fill="currentColor" aria-hidden="true"><use href="#dc"/></svg></button>
+    <button class="ikona" type="button" id="tryb" aria-label="Switch dark mode" title="Light / dark">
       <svg class="slonce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="ksiezyc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
     </button>
   </header>
 
-  <main class="pudelko">
-    <section class="notatka n1">
-      <h1>Chlebqowy</h1>
-      <p>Things I make: apps, games, music tools and small experiments.</p>
+  <main class="strona">
+    <section class="pudelko glowny">
+      <div class="notatka tytul">
+        <h1>Chlebqowy</h1>
+        <p>Things I make: apps, games, music tools, dotfiles and small experiments.</p>
+      </div>
     </section>
 
-    <section class="notatka n2">
-      <h2>Projects</h2>
-      <a class="projekt" href="orbit/">
-        <img src="orbit/orbit-icon.svg" alt="" width="72" height="72">
-        <span><b>Orbit</b>Run Claude Code, Codex and Antigravity from your Android phone, on the phone itself or on your PC.</span>
-      </a>
+    <section class="pudelko projekty" aria-labelledby="projekty-t">
+      <h2 class="notatka naglowek" id="projekty-t">Projects</h2>
+      <article class="notatka karta">
+        <img src="orbit/orbit-icon.svg" alt="" width="66" height="66">
+        <div class="tresc">
+          <a class="nazwa" href="orbit/">Orbit</a>
+          <p>Run Claude Code, Codex and Antigravity from your Android phone, on the phone itself or on your PC.</p>
+        </div>
+      </article>
+      <article class="notatka karta">
+        <b class="znak" aria-hidden="true">~/.</b>
+        <div class="tresc">
+          <a class="nazwa" href="https://github.com/Chlebqowy/dotfiles">Dotfiles</a>
+          <p>My Linux rice: green, round and soft, for i3 on X11 and Niri on Wayland.</p>
+          <div class="zestawy">
+            <a href="https://github.com/Chlebqowy/dotfiles/tree/main">PC</a>
+            <a href="https://github.com/Chlebqowy/dotfiles/tree/Laptop">Laptop</a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section class="notatka n3">
-      <h2>Find me</h2>
-      <ul class="linki">
-        <li>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#gh"/></svg>
-          <span><span class="etykieta">GitHub: </span><a href="https://github.com/chlebqowy">github.com/chlebqowy</a></span>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#dc"/></svg>
-          <span><span class="etykieta">Discord: </span><b>@chlebqowy</b></span>
-          <button class="kopiuj" type="button" data-kopiuj="chlebqowy">Copy</button>
-        </li>
-      </ul>
+    <section class="pudelko socjale" aria-labelledby="socjale-t">
+      <h2 class="notatka naglowek" id="socjale-t">Socials</h2>
+      <article class="notatka karta">
+        <b class="znak" aria-hidden="true"><svg width="30" height="30" fill="currentColor"><use href="#gh"/></svg></b>
+        <div class="tresc">
+          <a class="nazwa" href="https://github.com/chlebqowy">GitHub</a>
+          <p>github.com/chlebqowy</p>
+        </div>
+      </article>
+      <article class="notatka karta">
+        <b class="znak" aria-hidden="true"><svg width="30" height="30" fill="currentColor"><use href="#dc"/></svg></b>
+        <div class="tresc">
+          <h3 class="nazwa-tekst">Discord</h3>
+          <p>@chlebqowy</p>
+          <div class="zestawy"><button class="kopiuj" type="button" data-kopiuj="chlebqowy">Copy</button></div>
+        </div>
+      </article>
     </section>
   </main>
 
   <script>
     document.getElementById("tryb").addEventListener("click", function () {
-      var t = document.documentElement.dataset.tryb === "ciemny" ? "jasny" : "ciemny";
-      document.documentElement.dataset.tryb = t;
-      try { localStorage.setItem("tryb", t); } catch (e) {}
+      var dark = document.documentElement.dataset.tryb !== "ciemny";
+      if (dark) document.documentElement.dataset.tryb = "ciemny"; else delete document.documentElement.dataset.tryb;
+      try { localStorage.setItem("tryb", dark ? "ciemny" : "jasny"); } catch (e) {}
     });
     document.querySelectorAll("[data-kopiuj]").forEach(function (b) {
       b.addEventListener("click", function () {
