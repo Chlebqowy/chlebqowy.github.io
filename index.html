@@ -88,6 +88,7 @@
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { background: var(--tlo-obraz) no-repeat, var(--tlo); min-height: 100%; }
     body {
       margin: 0; min-height: 100vh; color: var(--tekst); font: 400 var(--fs-body)/1.6 var(--font); font-synthesis: none;
@@ -217,6 +218,7 @@
     <a class="imie" href="./">Chlebqowy</a>
     <nav aria-label="Projects" style="display: contents">
       <a class="ikona" href="acrux/" title="Acrux AI"><img src="acrux/acrux-ai.png" alt="" width="26" height="26"><span>Acrux AI</span></a>
+      <a class="ikona" href="meissa/" title="Meissa" data-page="meissa/" hidden><img src="meissa/meissa.png" alt="" width="26" height="26" loading="lazy"><span>Meissa</span></a>
       <a class="ikona" href="orbit/" title="Orbit"><img src="orbit/orbit-icon.svg" alt="" width="26" height="26"><span>Orbit</span></a>
       <a class="ikona" href="https://github.com/Chlebqowy/dotfiles" title="Dotfiles"><b class="znak" aria-hidden="true">~/.</b><span>Dotfiles</span></a>
     </nav>
@@ -245,6 +247,13 @@
         <div class="tresc">
           <a class="nazwa" href="acrux/">Acrux AI</a>
           <p>The desktop home for Antigravity, Claude Code, Codex, Kimi and local LLMs, on Linux, macOS and Windows.</p>
+        </div>
+      </article>
+      <article class="notatka karta" data-page="meissa/" hidden>
+        <img src="meissa/meissa.png" alt="" width="66" height="66" loading="lazy">
+        <div class="tresc">
+          <a class="nazwa" href="meissa/">Meissa</a>
+          <p>Acrux's terminal sibling: the same engine, one session, no tabs.</p>
         </div>
       </article>
       <article class="notatka karta">
@@ -292,6 +301,10 @@
       var dark = document.documentElement.dataset.tryb !== "ciemny";
       if (dark) document.documentElement.dataset.tryb = "ciemny"; else delete document.documentElement.dataset.tryb;
       try { localStorage.setItem("tryb", dark ? "ciemny" : "jasny"); } catch (e) {}
+    });
+    // A project shows only once its page is published.
+    document.querySelectorAll("[data-page]").forEach(function (el) {
+      fetch(el.dataset.page, { method: "HEAD" }).then(function (r) { if (r.ok) el.hidden = false; }).catch(function () {});
     });
     document.querySelectorAll("[data-kopiuj]").forEach(function (b) {
       b.addEventListener("click", function () {
