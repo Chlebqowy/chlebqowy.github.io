@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 80 80" width="512" height="512">
-  <!-- Orbit's launcher icon (android/app/src/native/res/drawable/ic_launcher_egui_*.xml), cropped to the
+  <!-- Naron's launcher icon (android/app/src/native/res/drawable/ic_launcher_egui_*.xml), cropped to the
        adaptive icon's visible area. Keep the two in sync. -->
   <defs>
     <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="96" y2="100">
